@@ -3,7 +3,7 @@ import streamlit as st
 from sklearn.metrics.pairwise import cosine_similarity
 from PIL import Image
 
-@st.cache
+@st.cache_resource
 def get_recommendation(title):
     idx = df1.index[df1['title'] == title][0]
     poster = f'https://image.tmdb.org/t/p/w500/{df1.loc[idx, "poster_path"]}'
